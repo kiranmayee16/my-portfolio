@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: #020617;
+  --color-foreground: #FFFFFF;
+  --color-card: rgba(15, 23, 42, 0.65);
+  --color-card-foreground: #FFFFFF;
+  --color-popover: #0F172A;
+  --color-popover-foreground: #FFFFFF;
+  --color-primary: #8B5CF6;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #06B6D4;
+  --color-secondary-foreground: #FFFFFF;
+  --color-muted: #1E293B;
+  --color-muted-foreground: #94A3B8;
+  --color-accent: #10B981;
+  --color-accent-foreground: #FFFFFF;
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #1E293B;
+  --color-input: #1E293B;
+  --color-ring: #8B5CF6;
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+:root {
+  --background: 222.2 84% 4.9%;
+  --foreground: 0 0% 100%;
+  --card: 222.2 47.4% 11.2%;
+  --card-foreground: 0 0% 100%;
+  --popover: 222.2 47.4% 11.2%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 258.3 89.5% 66.1%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 188.7 94.5% 42.7%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 215 27.9% 16.9%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 160.1 84.1% 39.4%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214.3 31.8% 20%;
+  --input: 214.3 31.8% 20%;
+  --ring: 258.3 89.5% 66.1%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+    background-color: #020617;
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+  html { scroll-behavior: smooth; }
+}
+
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes float-slow {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  50%  { transform: translateY(-30px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+
+@keyframes blob {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  33%  { transform: translate(30px, -50px) scale(1.1); }
+  66%  { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+.animate-blob { animation: blob 7s infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #8B5CF6, #06B6D4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.emerald-gradient-text {
+  background: linear-gradient(to right, #10B981, #34D399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 0.75rem;
+}
+.gradient-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 0.85rem;
+  background: linear-gradient(45deg, #8B5CF6, #06B6D4, #8B5CF6);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background-size: 200% 200%;
+  animation: border-spin 3s linear infinite;
+}
+.gradient-border-card:hover::before { opacity: 1; }
+
+@keyframes border-spin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.neon-ring {
+  background: linear-gradient(45deg, #8B5CF6, #06B6D4, #8B5CF6);
+  background-size: 200% 200%;
+  animation: border-spin 4s linear infinite;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #020617; }
+::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #8B5CF6; }
